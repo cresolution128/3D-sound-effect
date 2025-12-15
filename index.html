@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Spatial Audio Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <div class="branding">
+          <div class="logo-circle"></div>
+          <div class="brand-text">
+            <h1>Spatial Audio Playground</h1>
+            <p>Interactive 2D interface for 3D / binaural sound</p>
+          </div>
+        </div>
+        <div class="headphone-hint">
+          <span class="dot"></span>
+          <span>Best experienced with headphones</span>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="left-panel">
+          <div class="scene-selector">
+            <h2>Scenes</h2>
+            <div class="scene-buttons">
+              <button class="scene-btn active" data-scene="0">
+                Bell Scene
+                <span class="scene-sub">3 distinct bell chimes</span>
+              </button>
+              <button class="scene-btn" data-scene="1">
+                Voice & Foley
+                <span class="scene-sub">Voice, foley and FX</span>
+              </button>
+              <button class="scene-btn" data-scene="2">
+                Bird Ambiences
+                <span class="scene-sub">3 different bird sounds</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="transport">
+            <button id="playPauseBtn" class="primary">
+              <span id="playPauseLabel">Play</span>
+            </button>
+            <button id="resetSceneBtn" class="ghost">Reset positions</button>
+          </div>
+
+          <div class="scene-description">
+            <h3 id="sceneTitle">Bell Scene</h3>
+            <p id="sceneDescription">
+              Drag the three bell sources around the listener. Each dot plays a
+              clearly different bell sound in space.
+            </p>
+          </div>
+
+          <div class="tech-notes">
+            <h3>Under the hood</h3>
+            <ul>
+              <li>Web Audio API for real-time panning and distance</li>
+              <li>2D interface mapped to 3D spherical coordinates</li>
+              <li>Designed to be extended to AmbiX (ACN/SN3D) decoding</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="canvas-panel">
+          <div class="canvas-header">
+            <span class="canvas-title">Interactive sound field</span>
+            <span class="canvas-hint">Select a scene, then drag the bells or birds around the listener</span>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="stageCanvas"></canvas>
+          </div>
+          <div class="legend">
+            <div class="legend-item">
+              <span class="legend-dot legend-dot-listener"></span>
+              <span>Listener (you)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot legend-dot-source1"></span>
+              <span>Source A (scene source 1)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot legend-dot-source2"></span>
+              <span>Source B (scene source 2)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot legend-dot-source3"></span>
+              <span>Source C (scene source 3)</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Custom Web Audio + 2D/3D interface prototype</span>
+        <span>Ready to be integrated into WordPress / SC360 as a custom block.</span>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
+
+
